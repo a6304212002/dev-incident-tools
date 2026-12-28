@@ -36,6 +36,15 @@ Starter repositories:
 - https://github.com/a6304212002/db-incident-starter
 - https://github.com/a6304212002/incident-command-starter
 
+## Technical Guides
+
+- [Git reflog recovery: how to get back lost commits after a bad rebase, reset --hard, or force push](guides/01-git-reflog-disaster-recovery.md)
+- [PostgreSQL is slow or locked: the first 10 minutes of read-only checks (with a MySQL version)](guides/02-postgres-mysql-first-10-min-triage.md)
+- [The first 10 minutes of an incident: who owns it, what to check, and what to tell people](guides/03-oncall-incident-command-first-10-min.md)
+- [SPF, DKIM and DMARC audit checklist: check a domain's email authentication with dig, then automate it](guides/04-email-spf-dkim-dmarc-audit-checklist.md)
+- [OpenAPI breaking changes: a checklist and a CI gate that fails the build on incompatible API changes](guides/05-openapi-breaking-change-ci-gate.md)
+- [CrashLoopBackOff and OOMKilled: A Read-Only First-10-Minutes Triage Order for Kubernetes and Docker](guides/06-container-crashloop-oom-first-10-min.md)
+
 ## Tests
 
 ```
