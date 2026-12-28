@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git Disaster Recovery Command Picker</title>
+  <meta name="description" content="Choose recovery commands for a hard reset, deleted branch, bad rebase, or committed secret. This tool runs in your browser, no data sent.">
+  <link rel="canonical" href="https://a6304212002.github.io/dev-incident-tools/git-recovery/">
+  <meta property="og:title" content="Git Disaster Recovery Command Picker">
+  <meta property="og:description" content="Choose recovery commands for a hard reset, deleted branch, bad rebase, or committed secret. This tool runs in your browser, no data sent.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://a6304212002.github.io/dev-incident-tools/git-recovery/">
+  <meta property="og:image" content="https://a6304212002.github.io/dev-incident-tools/assets/img/og-git-recovery.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Git Disaster Recovery Command Picker",
+    "description": "Choose recovery commands for a hard reset, deleted branch, bad rebase, or committed secret. This tool runs in your browser, no data sent.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "url": "https://a6304212002.github.io/dev-incident-tools/git-recovery/",
+    "author": {"@type": "Organization", "name": "dev-incident-tools contributors"}
+  }
+  </script>
+  <script type="module" src="../assets/js/git-recovery.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="../">dev-incident-tools</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="../git-recovery/">Git recovery</a></li>
+        <li><a href="../db-triage/">Database triage</a></li>
+        <li><a href="../status-update/">Status update</a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Git Disaster Recovery Command Picker</h1>
+    <p class="lede">Answer every question. Commands use literal placeholders such as &lt;sha&gt; and &lt;branch&gt;. Nothing you type is sent anywhere.</p>
+    <form id="git-form">
+      <fieldset>
+        <legend>What happened?</legend>
+        <div class="choice"><input type="radio" name="happened" id="h-reset" value="reset-hard"><label for="h-reset">reset --hard</label></div>
+        <div class="choice"><input type="radio" name="happened" id="h-local" value="deleted-local-branch"><label for="h-local">deleted local branch</label></div>
+        <div class="choice"><input type="radio" name="happened" id="h-remote" value="deleted-remote-branch"><label for="h-remote">deleted remote branch</label></div>
+        <div class="choice"><input type="radio" name="happened" id="h-force" value="force-pushed"><label for="h-force">force-pushed over commits</label></div>
+        <div class="choice"><input type="radio" name="happened" id="h-rebase" value="bad-rebase"><label for="h-rebase">bad rebase</label></div>
+        <div class="choice"><input type="radio" name="happened" id="h-amend" value="amended-lost"><label for="h-amend">amended/lost commit</label></div>
+        <div class="choice"><input type="radio" name="happened" id="h-stash" value="stash-dropped"><label for="h-stash">stash dropped</label></div>
+        <div class="choice"><input type="radio" name="happened" id="h-secret" value="committed-secret"><label for="h-secret">committed secret</label></div>
+      </fieldset>
+      <fieldset>
+        <legend>Already pushed?</legend>
+        <div class="choice"><input type="radio" name="pushed" id="p-yes" value="yes"><label for="p-yes">yes</label></div>
+        <div class="choice"><input type="radio" name="pushed" id="p-no" value="no"><label for="p-no">no</label></div>
+      </fieldset>
+      <fieldset>
+        <legend>Others pulled?</legend>
+        <div class="choice"><input type="radio" name="othersPulled" id="o-yes" value="yes"><label for="o-yes">yes</label></div>
+        <div class="choice"><input type="radio" name="othersPulled" id="o-no" value="no"><label for="o-no">no</label></div>
+        <div class="choice"><input type="radio" name="othersPulled" id="o-unk" value="unknown"><label for="o-unk">unknown</label></div>
+      </fieldset>
+      <fieldset>
+        <legend>Uncommitted work lost?</legend>
+        <div class="choice"><input type="radio" name="uncommittedLost" id="u-yes" value="yes"><label for="u-yes">yes</label></div>
+        <div class="choice"><input type="radio" name="uncommittedLost" id="u-no" value="no"><label for="u-no">no</label></div>
+      </fieldset>
+      <button type="submit">Show recovery plan</button>
+    </form>
+    <p id="hint" class="hint" hidden></p>
+    <section id="result" class="result" hidden>
+      <h2>Recovery plan</h2>
+      <p id="risk" class="risk"></p>
+      <h3>Warnings</h3>
+      <ul id="warnings"></ul>
+      <h3>Read-only checks</h3>
+      <ul id="checks"></ul>
+      <h3>Steps</h3>
+      <ol id="steps"></ol>
+      <button type="button" id="copy-result" class="secondary">Copy recovery plan</button>
+      <p id="copy-status" class="muted"></p>
+      <pre id="copy-fallback" hidden></pre>
+    </section>
+    <section id="funnel" class="funnel" hidden>
+      <h2>Next references</h2>
+      <p><a href="https://github.com/a6304212002/git-recovery-starter" rel="noopener noreferrer">git-recovery-starter on GitHub</a></p>
+      <p><a href="https://grokbotuser62.gumroad.com/l/git-disaster-recovery-kit" rel="noopener noreferrer">Team runbooks and drills (paid) → Gumroad</a></p>
+    </section>
+    <p>Starter repository: <a href="https://github.com/a6304212002/git-recovery-starter" rel="noopener noreferrer">git-recovery-starter on GitHub</a></p>
+    <section class="faq">
+      <h2>FAQ</h2>
+      <h3>reset --hard</h3>
+      <p>A hard reset moves HEAD and discards the working tree. Commits that were on the branch are usually still in the reflog. Uncommitted edits that were never staged are gone.</p>
+      <h3>deleted local branch</h3>
+      <p>Deleting a local branch removes the ref, not the commits. The reflog and git log --all still show the tip if the objects remain.</p>
+      <h3>deleted remote branch</h3>
+      <p>A deleted remote branch can be restored from any clone that still has the tip commit. Coordinate before pushing the ref back if others already fetched the deletion.</p>
+      <h3>force-pushed over commits</h3>
+      <p>A force-push replaces the remote tip. Recovery uses a remaining clone or the pusher reflog. If others already pulled the new history, prefer a coordinated restore over a second rewrite.</p>
+      <h3>bad rebase</h3>
+      <p>An in-progress rebase can be aborted. A finished rebase is undone from ORIG_HEAD or the reflog. Shared branches need a coordinated restore if the rebase was pushed.</p>
+      <h3>amended/lost commit</h3>
+      <p>Amend replaces the previous commit object. The old commit usually remains reachable from the reflog until garbage collection.</p>
+      <h3>stash dropped</h3>
+      <p>A dropped stash is no longer in git stash list. The stash commit may still exist as a dangling object that git fsck --lost-found can surface.</p>
+      <h3>committed secret</h3>
+      <p>Treat a committed secret as leaked. Rotate or revoke the credential first. History rewrite is secondary and needs coordination if the commit was pushed.</p>
+    </section>
+  </main>
+  <footer>
+    <p>This page runs entirely in your browser. It sends no data, sets no cookies, and uses no analytics. Note: GitHub Pages (the host) may keep standard server logs; see GitHub's privacy statement.</p>
+    <p>Questions or corrections: open an issue in the GitHub repository linked above.</p>
+  </footer>
+</body>
+</html>

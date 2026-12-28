@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer Incident Mini-Tools</title>
+  <meta name="description" content="Client-side incident helpers for Git recovery, database triage, and on-call updates. Each tool runs in your browser, no data sent.">
+  <link rel="canonical" href="https://a6304212002.github.io/dev-incident-tools/">
+  <meta property="og:title" content="Developer Incident Mini-Tools">
+  <meta property="og:description" content="Client-side incident helpers for Git recovery, database triage, and on-call updates. Each tool runs in your browser, no data sent.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://a6304212002.github.io/dev-incident-tools/">
+  <meta property="og:image" content="https://a6304212002.github.io/dev-incident-tools/assets/img/og-home.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Developer Incident Mini-Tools",
+    "description": "Client-side incident helpers for Git recovery, database triage, and on-call updates. Each tool runs in your browser, no data sent.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "url": "https://a6304212002.github.io/dev-incident-tools/",
+    "author": {"@type": "Organization", "name": "dev-incident-tools contributors"}
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="./">dev-incident-tools</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="./git-recovery/">Git recovery</a></li>
+        <li><a href="./db-triage/">Database triage</a></li>
+        <li><a href="./status-update/">Status update</a></li>
+        <li><a href="./privacy.html">Privacy</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Developer incident mini-tools</h1>
+    <p class="lede">Three browser-only helpers for the first minutes of a Git, database, or on-call incident. Nothing you type is sent anywhere.</p>
+    <div class="tool-grid">
+      <article class="card">
+        <h2>Git Disaster Recovery Command Picker</h2>
+        <p>Answer what happened, whether the work was pushed, and whether others pulled. Get read-only checks and recovery commands with literal placeholders.</p>
+        <p><a href="./git-recovery/">Open the Git recovery picker</a></p>
+      </article>
+      <article class="card">
+        <h2>PostgreSQL / MySQL First-10-Minutes Incident Triage</h2>
+        <p>Pick an engine and a symptom. Get a checklist, read-only SQL, and a do-not list for the first ten minutes.</p>
+        <p><a href="./db-triage/">Open database triage</a></p>
+      </article>
+      <article class="card">
+        <h2>On-Call Incident Status Update Generator</h2>
+        <p>Turn severity, impact, start time, and status into Slack, status-page, and exec drafts. Copy stays on this device.</p>
+        <p><a href="./status-update/">Open the status update generator</a></p>
+      </article>
+    </div>
+    <section class="card">
+      <h2>Starter repositories</h2>
+      <ul>
+        <li><a href="https://github.com/a6304212002/git-recovery-starter" rel="noopener noreferrer">git-recovery-starter on GitHub</a></li>
+        <li><a href="https://github.com/a6304212002/db-incident-starter" rel="noopener noreferrer">db-incident-starter on GitHub</a></li>
+        <li><a href="https://github.com/a6304212002/incident-command-starter" rel="noopener noreferrer">incident-command-starter on GitHub</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>This page runs entirely in your browser. It sends no data, sets no cookies, and uses no analytics. Note: GitHub Pages (the host) may keep standard server logs; see GitHub's privacy statement.</p>
+    <p>Questions or corrections: open an issue in the GitHub repository linked above.</p>
+  </footer>
+</body>
+</html>
