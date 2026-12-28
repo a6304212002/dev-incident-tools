@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On-Call Incident Status Update Generator</title>
+  <meta name="description" content="Draft Slack, status-page, and exec incident updates from a short form. This tool runs in your browser, no data sent.">
+  <link rel="canonical" href="https://a6304212002.github.io/dev-incident-tools/status-update/">
+  <meta property="og:title" content="On-Call Incident Status Update Generator">
+  <meta property="og:description" content="Draft Slack, status-page, and exec incident updates from a short form. This tool runs in your browser, no data sent.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://a6304212002.github.io/dev-incident-tools/status-update/">
+  <meta property="og:image" content="https://a6304212002.github.io/dev-incident-tools/assets/img/og-status-update.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "On-Call Incident Status Update Generator",
+    "description": "Draft Slack, status-page, and exec incident updates from a short form. This tool runs in your browser, no data sent.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "url": "https://a6304212002.github.io/dev-incident-tools/status-update/",
+    "author": {"@type": "Organization", "name": "dev-incident-tools contributors"}
+  }
+  </script>
+  <script type="module" src="../assets/js/status-update.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="../">dev-incident-tools</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="../git-recovery/">Git recovery</a></li>
+        <li><a href="../db-triage/">Database triage</a></li>
+        <li><a href="../status-update/">Status update</a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>On-Call Incident Status Update Generator</h1>
+    <p class="lede">Nothing you type is sent anywhere. Drafts render as plain text on this page.</p>
+    <form id="status-form">
+      <label class="block" for="severity">Severity</label>
+      <select id="severity" name="severity" required>
+        <option value="">Choose severity</option>
+        <option value="SEV1">SEV1</option>
+        <option value="SEV2">SEV2</option>
+        <option value="SEV3">SEV3</option>
+        <option value="SEV4">SEV4</option>
+      </select>
+      <label class="block" for="impact">Impact (500 characters max)</label>
+      <textarea id="impact" name="impact" maxlength="500" required></textarea>
+      <label class="block" for="start">Start time</label>
+      <input id="start" name="start" type="datetime-local" required>
+      <label class="block" for="timezone">Timezone</label>
+      <select id="timezone" name="timezone"></select>
+      <label class="block" for="status">Status</label>
+      <select id="status" name="status" required>
+        <option value="">Choose status</option>
+        <option value="investigating">investigating</option>
+        <option value="identified">identified</option>
+        <option value="monitoring">monitoring</option>
+        <option value="resolved">resolved</option>
+      </select>
+      <label class="block" for="next">Next update</label>
+      <select id="next" name="next" required>
+        <option value="">Choose interval</option>
+        <option value="15">15 min</option>
+        <option value="30">30 min</option>
+        <option value="60">60 min</option>
+      </select>
+      <div>
+        <button type="submit">Generate drafts</button>
+      </div>
+    </form>
+    <p id="hint" class="hint" hidden></p>
+    <p id="warn" class="warn" hidden></p>
+    <section id="result" class="result" hidden>
+      <h2>Drafts</h2>
+      <p id="time-readout" class="muted"></p>
+      <h3>Slack</h3>
+      <pre id="out-slack"></pre>
+      <button type="button" id="copy-slack" class="secondary">Copy Slack draft</button>
+      <p id="copy-slack-status" class="muted"></p>
+      <h3>Status page</h3>
+      <pre id="out-status"></pre>
+      <button type="button" id="copy-statuspage" class="secondary">Copy status-page draft</button>
+      <p id="copy-status-status" class="muted"></p>
+      <h3>Exec</h3>
+      <pre id="out-exec"></pre>
+      <button type="button" id="copy-exec" class="secondary">Copy exec draft</button>
+      <p id="copy-exec-status" class="muted"></p>
+    </section>
+    <section id="funnel" class="funnel" hidden>
+      <h2>Next references</h2>
+      <p><a href="https://github.com/a6304212002/incident-command-starter" rel="noopener noreferrer">incident-command-starter on GitHub</a></p>
+      <p><a href="https://grokbotuser62.gumroad.com/l/oncall-incident-command-kit" rel="noopener noreferrer">Team runbooks and drills (paid) → Gumroad</a></p>
+    </section>
+    <p>Starter repository: <a href="https://github.com/a6304212002/incident-command-starter" rel="noopener noreferrer">incident-command-starter on GitHub</a></p>
+    <section class="faq">
+      <h2>FAQ</h2>
+      <h3>Does this send the incident text anywhere?</h3>
+      <p>No. Nothing you type is sent anywhere. Drafts are built in the page and copied only when you ask.</p>
+      <h3>How is the start time shown?</h3>
+      <p>The generator shows the chosen zone and the UTC equivalent. UTC itself never shifts for daylight saving.</p>
+      <h3>What if the impact text looks like a secret?</h3>
+      <p>The page warns when the first 500 characters look like an email, IP address, or token. The warning does not block the drafts.</p>
+    </section>
+  </main>
+  <footer>
+    <p>This page runs entirely in your browser. It sends no data, sets no cookies, and uses no analytics. Note: GitHub Pages (the host) may keep standard server logs; see GitHub's privacy statement.</p>
+    <p>Questions or corrections: open an issue in the GitHub repository linked above.</p>
+  </footer>
+</body>
+</html>
