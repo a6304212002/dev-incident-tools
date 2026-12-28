@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PostgreSQL / MySQL First-10-Minutes Triage</title>
+  <meta name="description" content="First-10-minutes PostgreSQL and MySQL triage checklists with read-only SQL. This tool runs in your browser, no data sent.">
+  <link rel="canonical" href="https://a6304212002.github.io/dev-incident-tools/db-triage/">
+  <meta property="og:title" content="PostgreSQL / MySQL First-10-Minutes Triage">
+  <meta property="og:description" content="First-10-minutes PostgreSQL and MySQL triage checklists with read-only SQL. This tool runs in your browser, no data sent.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://a6304212002.github.io/dev-incident-tools/db-triage/">
+  <meta property="og:image" content="https://a6304212002.github.io/dev-incident-tools/assets/img/og-db-triage.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PostgreSQL / MySQL First-10-Minutes Incident Triage",
+    "description": "First-10-minutes PostgreSQL and MySQL triage checklists with read-only SQL. This tool runs in your browser, no data sent.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "url": "https://a6304212002.github.io/dev-incident-tools/db-triage/",
+    "author": {"@type": "Organization", "name": "dev-incident-tools contributors"}
+  }
+  </script>
+  <script type="module" src="../assets/js/db-triage.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="../">dev-incident-tools</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="../git-recovery/">Git recovery</a></li>
+        <li><a href="../db-triage/">Database triage</a></li>
+        <li><a href="../status-update/">Status update</a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>PostgreSQL / MySQL First-10-Minutes Incident Triage</h1>
+    <p class="lede">Choose an engine and a symptom. Checkboxes stay in memory on this page. There is no SQL or log paste box. Nothing you type is sent anywhere.</p>
+    <form id="db-form">
+      <fieldset>
+        <legend>Engine</legend>
+        <div class="choice"><input type="radio" name="engine" id="e-pg" value="PostgreSQL"><label for="e-pg">PostgreSQL</label></div>
+        <div class="choice"><input type="radio" name="engine" id="e-my" value="MySQL"><label for="e-my">MySQL</label></div>
+      </fieldset>
+      <fieldset>
+        <legend>Symptom</legend>
+        <div class="choice"><input type="radio" name="symptom" id="s-conn" value="too many connections"><label for="s-conn">too many connections</label></div>
+        <div class="choice"><input type="radio" name="symptom" id="s-lock" value="locks/blocking"><label for="s-lock">locks/blocking</label></div>
+        <div class="choice"><input type="radio" name="symptom" id="s-cpu" value="high CPU"><label for="s-cpu">high CPU</label></div>
+        <div class="choice"><input type="radio" name="symptom" id="s-disk" value="disk full"><label for="s-disk">disk full</label></div>
+        <div class="choice"><input type="radio" name="symptom" id="s-repl" value="replication lag"><label for="s-repl">replication lag</label></div>
+      </fieldset>
+      <button type="submit">Show triage checklist</button>
+    </form>
+    <p id="hint" class="hint" hidden></p>
+    <section id="result" class="result" hidden>
+      <h2 id="result-title">Triage</h2>
+      <h3>Checklist</h3>
+      <ul id="checklist" class="checklist"></ul>
+      <h3>Read-only SQL</h3>
+      <div id="sql-list"></div>
+      <h3>Do not</h3>
+      <ul id="donot"></ul>
+      <button type="button" id="copy-md" class="secondary">Copy as Markdown</button>
+      <p id="copy-status" class="muted"></p>
+      <pre id="md-fallback" hidden></pre>
+    </section>
+    <section id="funnel" class="funnel" hidden>
+      <h2>Next references</h2>
+      <p><a href="https://github.com/a6304212002/db-incident-starter" rel="noopener noreferrer">db-incident-starter on GitHub</a></p>
+      <p><a href="https://grokbotuser62.gumroad.com/l/database-incident-runbook-kit" rel="noopener noreferrer">Team runbooks and drills (paid) → Gumroad</a></p>
+    </section>
+    <p>Starter repository: <a href="https://github.com/a6304212002/db-incident-starter" rel="noopener noreferrer">db-incident-starter on GitHub</a></p>
+    <section class="faq">
+      <h2>FAQ</h2>
+      <h3>too many connections</h3>
+      <p>Count sessions, compare with the configured limit, and find idle or leaked clients before changing server limits.</p>
+      <h3>locks/blocking</h3>
+      <p>Identify the blocker and the waiting sessions. Record owners and query text before any cancel or kill.</p>
+      <h3>high CPU</h3>
+      <p>Sample active statements and thread state first. Avoid restarts and heavyweight explain-analyze runs during the spike.</p>
+      <h3>disk full</h3>
+      <p>Find which volume is full and which relations or logs grew. Do not delete database files by hand.</p>
+      <h3>replication lag</h3>
+      <p>Measure lag, check apply threads, and keep writes off replicas. Promotion is an incident-commander decision.</p>
+    </section>
+  </main>
+  <footer>
+    <p>This page runs entirely in your browser. It sends no data, sets no cookies, and uses no analytics. Note: GitHub Pages (the host) may keep standard server logs; see GitHub's privacy statement.</p>
+    <p>Questions or corrections: open an issue in the GitHub repository linked above.</p>
+  </footer>
+</body>
+</html>
