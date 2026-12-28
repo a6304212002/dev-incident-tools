@@ -1,0 +1,285 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f4ef;
+  --fg: #1b1b1b;
+  --muted: #3d3d3d;
+  --card: #ffffff;
+  --line: #c8c2b4;
+  --accent: #0b4f8a;
+  --accent-fg: #ffffff;
+  --focus: #9a3412;
+  --warn: #7a2e0e;
+  --ok: #14532d;
+  --high: #7f1d1d;
+  --medium: #7a4b00;
+  --low: #14532d;
+  --code-bg: #efeae0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121417;
+    --fg: #f3f4f6;
+    --muted: #d1d5db;
+    --card: #1c2128;
+    --line: #4b5563;
+    --accent: #8ec5ff;
+    --accent-fg: #0b1220;
+    --focus: #fdba74;
+    --warn: #fdba74;
+    --ok: #86efac;
+    --high: #fca5a5;
+    --medium: #fcd34d;
+    --low: #86efac;
+    --code-bg: #111827;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  background: var(--card);
+  color: var(--fg);
+  padding: 0.5rem 0.75rem;
+  z-index: 2;
+}
+
+.skip:focus {
+  top: 0.75rem;
+}
+
+header,
+main,
+footer {
+  width: min(72rem, calc(100% - 1.5rem));
+  margin-inline: auto;
+}
+
+header {
+  padding: 1rem 0 0.5rem;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+  color: var(--fg);
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+
+main {
+  padding: 0.5rem 0 2rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+.lede,
+.muted {
+  color: var(--muted);
+}
+
+.card,
+fieldset,
+.result,
+.faq,
+.funnel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.tool-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .tool-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+fieldset {
+  border: 1px solid var(--line);
+}
+
+legend {
+  font-weight: 700;
+  padding: 0 0.35rem;
+}
+
+.choice {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin: 0.4rem 0;
+}
+
+.choice input {
+  margin-top: 0.3rem;
+}
+
+label.block,
+.block {
+  display: block;
+  margin: 0.75rem 0 0.3rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="datetime-local"],
+select,
+textarea {
+  width: 100%;
+  max-width: 40rem;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+
+textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+button,
+.button {
+  display: inline-block;
+  margin: 0.4rem 0.4rem 0.4rem 0;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.4rem;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button.secondary {
+  background: var(--card);
+  color: var(--accent);
+}
+
+.hint,
+.warn {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.risk[data-risk="high"] {
+  color: var(--high);
+}
+
+.risk[data-risk="medium"] {
+  color: var(--medium);
+}
+
+.risk[data-risk="low"] {
+  color: var(--low);
+}
+
+pre,
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  background: var(--code-bg);
+  color: var(--fg);
+}
+
+pre {
+  padding: 0.75rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  border-radius: 0.4rem;
+}
+
+code {
+  padding: 0.1rem 0.3rem;
+  border-radius: 0.25rem;
+}
+
+.sql-block {
+  margin: 0.75rem 0;
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+
+.checklist li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin: 0.45rem 0;
+}
+
+.funnel[hidden],
+.result[hidden],
+.hint[hidden],
+.warn[hidden],
+pre[hidden] {
+  display: none;
+}
+
+footer {
+  padding: 1rem 0 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+footer p {
+  margin: 0.5rem 0;
+}
+
+img.og-preview {
+  max-width: 100%;
+  height: auto;
+}
